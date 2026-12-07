@@ -1,0 +1,36 @@
+# Example nginx virtual host for the Obsidian .deb mirror.
+# Install as /etc/nginx/sites-available/obsidian-repo,
+# then: sudo ln -s ../sites-available/obsidian-repo /etc/nginx/sites-enabled/
+#       sudo nginx -t && sudo systemctl reload nginx
+#
+# Note: nginx (www-data) must be able to traverse /home/drwarner.
+# Either run `chmod o+x /home/drwarner` or serve from a directory under
+# /var/www instead. Use certbot --nginx for TLS once DNS resolves.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name obsidian-repo;
+
+    root /home/myusernamehere/domains/obsidian-repo;
+    index index.html;
+
+    # The generated HTML index is the directory listing.
+    autoindex off;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    # Do not expose lock/state dotfiles.
+    location ~ /\. {
+        deny all;
+    }
+
+    # Large .deb files: do not buffer them in memory, support range requests.
+    sendfile on;
+    tcp_nopush on;
+
+    access_log /var/log/nginx/obsidian-repo.access.log;
+    error_log  /var/log/nginx/obsidian-repo.error.log;
+}
