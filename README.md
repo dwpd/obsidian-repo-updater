@@ -1,6 +1,6 @@
 # Obsidian .deb mirror
 100% Vibe Coded. This has had human review, but was written entirely by Deepseek 4.1 flash 1017.
-There is no license for this, it is public domain.
+The license for this is Creative Commons Zero license, v1.0 
 
 A small, dependency-free Python tool that lists the Linux `.deb` packages from
 [`obsidianmd/obsidian-releases`](https://github.com/obsidianmd/obsidian-releases/releases)
