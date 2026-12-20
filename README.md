@@ -1,3 +1,5 @@
+### Archived due to generic tool release
+
 # Obsidian .deb mirror
 100% Vibe Coded. This has had human review, but was written entirely by Deepseek 4.1 flash 1017.
 The license for this is Creative Commons Zero license, v1.0 
